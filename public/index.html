@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Misaki AI Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar">
+        <div class="product">
+          <div class="mark">M</div>
+          <div class="product-copy">
+            <strong>Misaki AI</strong>
+            <span>Local workspace agent</span>
+          </div>
+        </div>
+
+        <div class="system-status" aria-label="System status">
+          <span class="status-item" id="ollamaStatus">
+            <span class="status-dot"></span>
+            Ollama Checking
+          </span>
+          <span class="status-item compact">Model <strong id="modelName">misaki-ai</strong></span>
+          <span class="status-item" id="obsidianStatus">
+            <span class="status-dot"></span>
+            Obsidian Checking
+          </span>
+          <span class="status-item vault-name" id="vaultName">Misaki Brain</span>
+        </div>
+
+        <div class="top-actions">
+          <button class="ghost-button" id="retryButton" type="button">Retry</button>
+          <button class="ghost-button" id="settingsButton" type="button">Settings</button>
+        </div>
+      </header>
+
+      <aside class="conversations" aria-label="Conversations">
+        <div class="panel-head">
+          <div>
+            <h2>Conversations</h2>
+            <p>Session threads</p>
+          </div>
+          <button class="primary-button" id="newChatButton" type="button">New Chat</button>
+        </div>
+
+        <label class="search-box">
+          <span>Search</span>
+          <input id="chatSearch" type="search" placeholder="ค้นหาแชต">
+        </label>
+
+        <div class="conversation-groups" id="conversationList"></div>
+      </aside>
+
+      <section class="chat" aria-label="Chat with Misaki">
+        <div class="chat-titlebar">
+          <div class="thread-heading">
+            <p id="activeChatMeta">Today</p>
+            <h1 id="activeChatTitle">ทำ Dashboard ต่อ</h1>
+          </div>
+          <div class="chat-tools">
+            <button class="icon-button" id="renameChatButton" type="button" title="Rename chat">Rename</button>
+            <button class="icon-button" id="pinChatButton" type="button" title="Pin chat">Pin</button>
+            <button class="icon-button danger" id="deleteChatButton" type="button" title="Delete chat">Delete</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <aside class="memory-panel" aria-label="Memory and notes">
+        <section class="insight-card priority">
+          <div class="section-title">
+            <div>
+              <h2>Relevant Notes</h2>
+              <p>Keyword RAG from Obsidian</p>
+            </div>
+            <span class="badge" id="ragBadge">RAG On</span>
+          </div>
+          <div class="rag-list" id="relevantNotes"></div>
+        </section>
+
+        <section class="insight-card">
+          <div class="section-title">
+            <div>
+              <h2>Memory</h2>
+              <p>Long-term facts</p>
+            </div>
+            <button class="mini-button" type="button">Add</button>
+          </div>
+          <ul class="memory-list" id="memoryList">
+            <li>ตอบภาษาไทยเป็นหลัก</li>
+            <li>โปรเจกต์หลักคือ Misaki AI</li>
+            <li>ใช้ Ollama model: misaki-ai</li>
+            <li>Vault อยู่ที่ D:\code\AI\misaki-ai\Misaki Brain</li>
+          </ul>
+        </section>
+
+        <section class="insight-card">
+          <div class="section-title">
+            <div>
+              <h2>Todo</h2>
+              <p>Next actions</p>
+            </div>
+            <button class="mini-button" type="button">Add</button>
+          </div>
+          <label class="todo-item muted-example"><input type="checkbox" checked disabled> เชื่อม Dashboard กับ Ollama</label>
+        </section>
+      </aside>
+
+      <footer class="composer-zone">
+        <div class="quick-actions">
+          <button type="button" disabled title="File attachment will be added after the core local workflow is stable.">Attach soon</button>
+          <button type="button" id="rememberButton">Remember</button>
+          <button type="button" id="todoButton">Todo</button>
+          <button type="button" id="clearChatButton">Clear</button>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <textarea
+            id="messageInput"
+            rows="1"
+            autocomplete="off"
+            placeholder="พิมพ์ข้อความถึง Misaki..."
+            aria-label="Message"
+          ></textarea>
+          <button id="sendButton" type="submit">Send</button>
+        </form>
+
+        <div class="save-status" id="saveStatus">แชตที่ตอบสำเร็จจะถูกบันทึกลง Obsidian Daily Notes</div>
+      </footer>
+
+      <dialog class="settings-dialog" id="settingsDialog">
+        <form method="dialog" class="settings-card">
+          <div class="settings-head">
+            <div>
+              <h2>Settings</h2>
+              <p>Local runtime configuration</p>
+            </div>
+            <button type="submit" aria-label="Close settings">Close</button>
+          </div>
+
+          <label>
+            <span>Model</span>
+            <input id="settingModel" value="misaki-ai" readonly>
+          </label>
+
+          <label>
+            <span>Ollama URL</span>
+            <input id="settingOllamaUrl" value="http://localhost:11434" readonly>
+          </label>
+
+          <label>
+            <span>Obsidian Vault Path</span>
+            <input id="settingVault" value="D:\code\AI\misaki-ai\Misaki Brain" readonly>
+          </label>
+
+          <label>
+            <span>Daily Notes Folder</span>
+            <input id="settingDailyNotes" value="04 Daily Notes" readonly>
+          </label>
+
+          <label>
+            <span>Memory File</span>
+            <input id="settingMemoryFile" value="02 Knowledge\Misaki Memory.md" readonly>
+          </label>
+
+          <div class="setting-checks">
+            <label><input type="checkbox" checked disabled> บันทึกบทสนทนาลง Obsidian อัตโนมัติ</label>
+            <label><input type="checkbox" id="settingRagEnabled" checked> ค้นโน้ตก่อนตอบด้วย RAG</label>
+            <label><input type="checkbox" disabled> บันทึก Memory อัตโนมัติ</label>
+            <label><input type="checkbox" disabled> แสดง thinking ของโมเดล</label>
+          </div>
+        </form>
+      </dialog>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
